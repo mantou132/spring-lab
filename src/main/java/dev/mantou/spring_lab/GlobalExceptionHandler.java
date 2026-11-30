@@ -32,4 +32,11 @@ public class GlobalExceptionHandler {
       new ApiError(409, "EMAIL_ALREADY_EXISTS", ex.getMessage())
     );
   }
+
+  @ExceptionHandler(UserNotFoundException.class)
+  public ResponseEntity<ApiError> handleUserNotFound(UserNotFoundException ex) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+      new ApiError(404, "USER_NOT_FOUND", ex.getMessage())
+    );
+  }
 }

@@ -35,4 +35,9 @@ public class UserController {
   ) {
     return userService.findNextPage(cursor, Math.min(Math.max(size, 1), 100));
   }
+
+  @GetMapping("/{id}")
+  public User findById(@PathVariable Long id) {
+    return userService.findById(id);
+  }
 }
