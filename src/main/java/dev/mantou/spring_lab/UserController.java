@@ -29,7 +29,7 @@ public class UserController {
   }
 
   @GetMapping("/cursor")
-  public List<User> findNextPage(
+  public CursorPage<User> findNextPage(
     @RequestParam(defaultValue = "0") Long cursor,
     @RequestParam(defaultValue = "20") int size
   ) {

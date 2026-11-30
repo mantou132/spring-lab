@@ -18,11 +18,23 @@ public class UserService {
     return userRepository.findAll();
   }
 
-  public List<User> findNextPage(Long cursor, int size) {
-    return userRepository.findByIdGreaterThanOrderByIdAsc(
+  public CursorPage<User> findNextPage(Long cursor, int size) {
+    List<User> users = userRepository.findByIdGreaterThanOrderByIdAsc(
       cursor,
-      PageRequest.of(0, size)
+      PageRequest.of(0, size + 1)
     );
+
+    boolean hasMore = users.size() > size;
+
+    if (hasMore) {
+      users.remove(users.size() - 1);
+    }
+
+    Long nextCursor = users.isEmpty()
+      ? null
+      : users.get(users.size() - 1).getId();
+
+    return new CursorPage<>(users, nextCursor, hasMore);
   }
 
   @Transactional
