@@ -39,4 +39,14 @@ public class GlobalExceptionHandler {
       new ApiError(404, "USER_NOT_FOUND", ex.getMessage())
     );
   }
+
+  @ExceptionHandler(Exception.class)
+  public ResponseEntity<ApiError> handleUnexpected(Exception ex) {
+    // 服务端记录完整异常，方便排查
+    ex.printStackTrace();
+
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+      new ApiError(500, "INTERNAL_ERROR", "Internal server error")
+    );
+  }
 }
