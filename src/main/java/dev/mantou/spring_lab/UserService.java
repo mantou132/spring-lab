@@ -40,7 +40,7 @@ public class UserService {
   @Transactional
   public User save(User user) {
     if (userRepository.existsByEmail(user.getEmail())) {
-      throw new RuntimeException("邮箱已存在");
+      throw new EmailAlreadyExistsException(user.getEmail());
     }
 
     return userRepository.save(user);
