@@ -64,4 +64,10 @@ public class UserController {
   public String poolTest() throws InterruptedException {
     return userService.poolTest();
   }
+
+  @GetMapping("/slow")
+  public String slow() throws InterruptedException {
+    Thread.sleep(3000);
+    return "OK";
+  }
 }
