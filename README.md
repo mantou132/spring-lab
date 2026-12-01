@@ -181,3 +181,24 @@ spring-lab/
 
 - 尽量使用真实工程场景，而不是单纯堆砌技术示例。
 - 优先保证服务可运行、可观
+
+## Redis Cache
+
+The application uses Redis with Spring Cache to cache user data.
+
+### Cache Strategy
+
+- **Read:** Cache Aside. Read from Redis first; on cache miss, load from PostgreSQL and populate Redis.
+- **Write:** Update PostgreSQL and evict the corresponding cache entry.
+- **TTL:** User cache entries expire after 10 minutes.
+- **Fallback:** Redis failures should not prevent normal database-backed reads and writes where possible.
+
+### Cache Consistency
+
+PostgreSQL is the source of truth. Redis is a disposable cache.
+
+Cache invalidation can fail independently of a database transaction. In that case, stale data may remain available until the cache entry expires.
+
+TTL limits the lifetime of stale entries, but does not guarantee immediate consistency.
+
+For systems requiring stronger consistency guarantees, consider reliable asynchronous invalidation using a message queue, Transactional Outbox, or CDC.
