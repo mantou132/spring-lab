@@ -202,3 +202,78 @@ Cache invalidation can fail independently of a database transaction. In that cas
 TTL limits the lifetime of stale entries, but does not guarantee immediate consistency.
 
 For systems requiring stronger consistency guarantees, consider reliable asynchronous invalidation using a message queue, Transactional Outbox, or CDC.
+
+
+## 微服务架构
+
+微服务是一种系统架构设计方式，不是某个具体框架或中间件。它按照业务边界将系统拆分为多个相对独立的服务，每个服务可以独立开发、部署、扩容和维护。
+
+### 单体架构与微服务
+
+当前 Spring Lab 是一个单体应用：User 等业务模块运行在同一个 Spring Boot 进程中，通常作为一个整体构建和部署。
+
+```text
+单体应用
+
+              Spring Boot
+        +----------------------+
+        |     User 模块        |
+        |     Order 模块       |
+        |     Payment 模块     |
+        +----------------------+
+                  |
+          PostgreSQL / Redis
+```
+
+微服务架构会将不同业务边界拆分为独立服务：
+
+```text
+微服务架构
+
+   Client
+      |
+ API Gateway
+      |
+  +---+-------------------+
+  |           |           |
+  v           v           v
+User       Order       Payment
+Service    Service     Service
+  |           |           |
+  +-----------+-----------+
+              |
+      消息队列 / HTTP RPC
+```
+
+### 微服务中的常见组件
+
+| 组件 | 作用 | 常见技术 |
+| --- | --- | --- |
+| API Gateway | 统一入口、路由、认证和限流 | Spring Cloud Gateway |
+| 服务发现 | 服务注册、发现和实例变更 | Nacos |
+| 服务间调用 | 一个服务调用另一个服务 | OpenFeign、HTTP |
+| 消息队列 | 异步通信、事件解耦 | RabbitMQ、Kafka |
+| 配置管理 | 集中管理服务配置 | Nacos Config |
+| 熔断与限流 | 处理依赖故障和流量过载 | Sentinel、Resilience4j |
+| 链路追踪 | 追踪跨服务请求 | Micrometer Tracing、Zipkin、SkyWalking |
+
+### 微服务与中间件
+
+微服务是架构方式；Redis、RabbitMQ、Kafka、Nacos 等是为应用提供缓存、消息传递、服务发现或配置管理能力的基础设施组件。微服务通常会组合使用这些组件，但使用中间件并不意味着系统就是微服务架构。
+
+### 微服务带来的复杂度
+
+服务拆分后，可以独立部署和扩容，但也会引入额外问题：
+
+- 服务之间的网络通信、超时和重试
+- 部分服务不可用时的故障隔离与降级
+- 跨服务请求的日志关联和链路追踪
+- 跨服务数据一致性与分布式事务
+- 服务发现、配置管理和统一部署
+- 消息重复投递、消费失败和幂等处理
+
+因此，微服务并不是拆分得越细越好。应根据业务边界、团队规模和系统复杂度决定是否拆分。
+
+### 本项目的定位
+
+当前 Spring Lab 保持为单体 Spring Boot 应用，重点实践后端开发、数据库与缓存、容器部署、监控和故障诊断。微服务相关内容作为架构知识储备，后续可以通过独立的 User Service 与 Order Service 示例，实践服务间调用、服务发现和消息通信；不会为了使用微服务而提前拆分当前项目。
