@@ -3,6 +3,7 @@ package dev.mantou.spring_lab.exception;
 import dev.mantou.spring_lab.dto.response.ApiError;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -37,6 +38,21 @@ public class GlobalExceptionHandler {
   ) {
     return ResponseEntity.status(HttpStatus.CONFLICT).body(
       new ApiError(409, "EMAIL_ALREADY_EXISTS", ex.getMessage())
+    );
+  }
+
+  @ExceptionHandler(DataIntegrityViolationException.class)
+  public ResponseEntity<ApiError> handleDataIntegrityViolation(
+    DataIntegrityViolationException ex
+  ) {
+    log.warn("Database constraint violation", ex);
+
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(
+      new ApiError(
+        409,
+        "DATA_INTEGRITY_VIOLATION",
+        "The request conflicts with existing data"
+      )
     );
   }
 
