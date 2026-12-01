@@ -1,7 +1,6 @@
 package dev.mantou.spring_lab.exception;
 
 import dev.mantou.spring_lab.dto.response.ApiError;
-import dev.mantou.spring_lab.exception.EmailAlreadyExistsException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;

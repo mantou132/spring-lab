@@ -1,6 +1,6 @@
 package dev.mantou.spring_lab.config;
 
-import dev.mantou.spring_lab.entity.User;
+import dev.mantou.spring_lab.dto.response.UserResponse;
 import java.util.Map;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,7 +20,7 @@ public class RedisConfig {
     RedisCacheConfiguration usersConfig =
       RedisCacheConfiguration.defaultCacheConfig().serializeValuesWith(
         RedisSerializationContext.SerializationPair.fromSerializer(
-          new JacksonJsonRedisSerializer<>(User.class)
+          new JacksonJsonRedisSerializer<>(UserResponse.class)
         )
       );
 

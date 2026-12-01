@@ -2,6 +2,7 @@ package dev.mantou.spring_lab.controller;
 
 import dev.mantou.spring_lab.dto.request.UserCreateRequest;
 import dev.mantou.spring_lab.dto.response.CursorPage;
+import dev.mantou.spring_lab.dto.response.UserResponse;
 import dev.mantou.spring_lab.entity.User;
 import dev.mantou.spring_lab.service.UserService;
 import jakarta.validation.Valid;
@@ -19,12 +20,12 @@ public class UserController {
   }
 
   @GetMapping
-  public List<User> findAll() {
+  public List<UserResponse> findAll() {
     return userService.findAll();
   }
 
   @PostMapping
-  public User create(@Valid @RequestBody UserCreateRequest request) {
+  public UserResponse create(@Valid @RequestBody UserCreateRequest request) {
     User user = new User();
     user.setName(request.getName());
     user.setEmail(request.getEmail());
@@ -33,7 +34,7 @@ public class UserController {
   }
 
   @GetMapping("/cursor")
-  public CursorPage<User> findNextPage(
+  public CursorPage<UserResponse> findNextPage(
     @RequestParam(defaultValue = "0") Long cursor,
     @RequestParam(defaultValue = "20") int size
   ) {
@@ -41,7 +42,7 @@ public class UserController {
   }
 
   @GetMapping("/{id}")
-  public User findById(@PathVariable Long id) {
+  public UserResponse findById(@PathVariable Long id) {
     return userService.findById(id);
   }
 }

@@ -1,6 +1,7 @@
 package dev.mantou.spring_lab.service;
 
 import dev.mantou.spring_lab.dto.response.CursorPage;
+import dev.mantou.spring_lab.dto.response.UserResponse;
 import dev.mantou.spring_lab.entity.User;
 import dev.mantou.spring_lab.exception.EmailAlreadyExistsException;
 import dev.mantou.spring_lab.exception.UserNotFoundException;
@@ -20,11 +21,15 @@ public class UserService {
     this.userRepository = userRepository;
   }
 
-  public List<User> findAll() {
-    return userRepository.findAll();
+  private UserResponse toResponse(User user) {
+    return new UserResponse(user.getId(), user.getName(), user.getEmail());
   }
 
-  public CursorPage<User> findNextPage(Long cursor, int size) {
+  public List<UserResponse> findAll() {
+    return userRepository.findAll().stream().map(this::toResponse).toList();
+  }
+
+  public CursorPage<UserResponse> findNextPage(Long cursor, int size) {
     List<User> users = userRepository.findByIdGreaterThanOrderByIdAsc(
       cursor,
       PageRequest.of(0, size + 1)
@@ -40,22 +45,26 @@ public class UserService {
       ? null
       : users.get(users.size() - 1).getId();
 
-    return new CursorPage<>(users, nextCursor, hasMore);
+    List<UserResponse> data = users.stream().map(this::toResponse).toList();
+
+    return new CursorPage<>(data, nextCursor, hasMore);
   }
 
   @Transactional
-  public User save(User user) {
+  public UserResponse save(User user) {
     if (userRepository.existsByEmail(user.getEmail())) {
       throw new EmailAlreadyExistsException(user.getEmail());
     }
 
-    return userRepository.save(user);
+    return toResponse(userRepository.save(user));
   }
 
   @Cacheable(value = "users", key = "#id")
-  public User findById(Long id) {
-    return userRepository
+  public UserResponse findById(Long id) {
+    User user = userRepository
       .findById(id)
       .orElseThrow(() -> new UserNotFoundException(id));
+
+    return toResponse(user);
   }
 }
