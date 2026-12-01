@@ -54,4 +54,9 @@ public class UserController {
   ) {
     return userService.update(id, request);
   }
+
+  @DeleteMapping("/{id}")
+  public void delete(@PathVariable Long id) {
+    userService.delete(id);
+  }
 }

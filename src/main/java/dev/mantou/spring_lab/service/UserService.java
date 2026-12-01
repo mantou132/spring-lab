@@ -74,6 +74,16 @@ public class UserService {
     return toResponse(user);
   }
 
+  @Transactional
+  @CacheEvict(value = "users", key = "#id")
+  public void delete(Long id) {
+    User user = userRepository
+      .findById(id)
+      .orElseThrow(() -> new UserNotFoundException(id));
+
+    userRepository.delete(user);
+  }
+
   @Cacheable(value = "users", key = "#id")
   public UserResponse findById(Long id) {
     User user = userRepository
