@@ -59,4 +59,9 @@ public class UserController {
   public void delete(@PathVariable Long id) {
     userService.delete(id);
   }
+
+  @GetMapping("/pool-test")
+  public String poolTest() throws InterruptedException {
+    return userService.poolTest();
+  }
 }

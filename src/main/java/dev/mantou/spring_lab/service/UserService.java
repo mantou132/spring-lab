@@ -92,4 +92,11 @@ public class UserService {
 
     return toResponse(user);
   }
+
+  @Transactional(readOnly = true)
+  public String poolTest() throws InterruptedException {
+    userRepository.findAll();
+    Thread.sleep(10000);
+    return "done";
+  }
 }
