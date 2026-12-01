@@ -1,5 +1,9 @@
-package dev.mantou.spring_lab;
+package dev.mantou.spring_lab.controller;
 
+import dev.mantou.spring_lab.dto.request.UserCreateRequest;
+import dev.mantou.spring_lab.dto.response.CursorPage;
+import dev.mantou.spring_lab.entity.User;
+import dev.mantou.spring_lab.service.UserService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.*;

@@ -1,4 +1,4 @@
-package dev.mantou.spring_lab;
+package dev.mantou.spring_lab.entity;
 
 import jakarta.persistence.*;
 

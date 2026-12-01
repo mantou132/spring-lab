@@ -1,4 +1,4 @@
-package dev.mantou.spring_lab;
+package dev.mantou.spring_lab.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

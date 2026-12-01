@@ -1,5 +1,6 @@
-package dev.mantou.spring_lab;
+package dev.mantou.spring_lab.repository;
 
+import dev.mantou.spring_lab.entity.User;
 import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

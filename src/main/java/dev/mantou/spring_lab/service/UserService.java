@@ -1,6 +1,12 @@
-package dev.mantou.spring_lab;
+package dev.mantou.spring_lab.service;
 
+import dev.mantou.spring_lab.dto.response.CursorPage;
+import dev.mantou.spring_lab.entity.User;
+import dev.mantou.spring_lab.exception.EmailAlreadyExistsException;
+import dev.mantou.spring_lab.exception.UserNotFoundException;
+import dev.mantou.spring_lab.repository.UserRepository;
 import java.util.List;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,6 +52,7 @@ public class UserService {
     return userRepository.save(user);
   }
 
+  @Cacheable(value = "users", key = "#id")
   public User findById(Long id) {
     return userRepository
       .findById(id)

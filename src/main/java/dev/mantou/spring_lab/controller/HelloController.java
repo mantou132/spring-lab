@@ -1,4 +1,4 @@
-package dev.mantou.spring_lab;
+package dev.mantou.spring_lab.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
