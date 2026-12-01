@@ -1,6 +1,7 @@
 package dev.mantou.spring_lab.controller;
 
 import dev.mantou.spring_lab.dto.request.UserCreateRequest;
+import dev.mantou.spring_lab.dto.request.UserUpdateRequest;
 import dev.mantou.spring_lab.dto.response.CursorPage;
 import dev.mantou.spring_lab.dto.response.UserResponse;
 import dev.mantou.spring_lab.entity.User;
@@ -44,5 +45,13 @@ public class UserController {
   @GetMapping("/{id}")
   public UserResponse findById(@PathVariable Long id) {
     return userService.findById(id);
+  }
+
+  @PutMapping("/{id}")
+  public UserResponse update(
+    @PathVariable Long id,
+    @Valid @RequestBody UserUpdateRequest request
+  ) {
+    return userService.update(id, request);
   }
 }

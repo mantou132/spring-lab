@@ -1,5 +1,6 @@
 package dev.mantou.spring_lab.service;
 
+import dev.mantou.spring_lab.dto.request.UserUpdateRequest;
 import dev.mantou.spring_lab.dto.response.CursorPage;
 import dev.mantou.spring_lab.dto.response.UserResponse;
 import dev.mantou.spring_lab.entity.User;
@@ -7,6 +8,7 @@ import dev.mantou.spring_lab.exception.EmailAlreadyExistsException;
 import dev.mantou.spring_lab.exception.UserNotFoundException;
 import dev.mantou.spring_lab.repository.UserRepository;
 import java.util.List;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -57,6 +59,19 @@ public class UserService {
     }
 
     return toResponse(userRepository.save(user));
+  }
+
+  @Transactional
+  @CacheEvict(value = "users", key = "#id")
+  public UserResponse update(Long id, UserUpdateRequest request) {
+    User user = userRepository
+      .findById(id)
+      .orElseThrow(() -> new UserNotFoundException(id));
+
+    user.setName(request.name());
+    user.setEmail(request.email());
+
+    return toResponse(user);
   }
 
   @Cacheable(value = "users", key = "#id")
