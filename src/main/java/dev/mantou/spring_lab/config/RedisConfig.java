@@ -1,6 +1,7 @@
 package dev.mantou.spring_lab.config;
 
 import dev.mantou.spring_lab.dto.response.UserResponse;
+import java.time.Duration;
 import java.util.Map;
 import org.springframework.cache.annotation.CachingConfigurer;
 import org.springframework.cache.interceptor.CacheErrorHandler;
@@ -31,11 +32,13 @@ public class RedisConfig implements CachingConfigurer {
     RedisConnectionFactory connectionFactory
   ) {
     RedisCacheConfiguration usersConfig =
-      RedisCacheConfiguration.defaultCacheConfig().serializeValuesWith(
-        RedisSerializationContext.SerializationPair.fromSerializer(
-          new JacksonJsonRedisSerializer<>(UserResponse.class)
-        )
-      );
+      RedisCacheConfiguration.defaultCacheConfig()
+        .entryTtl(Duration.ofMinutes(10))
+        .serializeValuesWith(
+          RedisSerializationContext.SerializationPair.fromSerializer(
+            new JacksonJsonRedisSerializer<>(UserResponse.class)
+          )
+        );
 
     return RedisCacheManager.builder(connectionFactory)
       .withInitialCacheConfigurations(Map.of("users", usersConfig))
